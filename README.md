@@ -4,7 +4,7 @@
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: MairwunNx/ctxray-action@v0.1.0
+- uses: MairwunNx/ctxray-action@v0.99.0
 ```
 
 | Input | Default | What it does |
@@ -14,6 +14,11 @@
 | `working-directory` | `.` | The project's folder |
 | `cache` | `true` | Cache the harnesses between runs |
 | `download-base` | GitHub Releases | Where the releases live, for a mirror |
+| `fix` | `false` | Run `ctxray fix` after the run: suggestions on a pull request, a pull request from `ctxray/fix` on the default branch, a patch artifact when the token can't write. Needs `contents: write` and `pull-requests: write` |
+| `fix-commit` | `false` | On a pull request, commit the fixes to its branch instead of suggesting them |
+| `fix-ai` | `false` | Let a harness fix what needs the meaning of the text too, with `ctxray fix --ai` and the `autofix` section of your config. Put the key in the step's `env` under the name `autofix.apiKeyEnv` gives |
+| `fix-args` | none | More arguments for `ctxray fix`, like `--harness codex` |
+| `token` | `github.token` | The token `fix` reviews, pushes, and opens pull requests with |
 
 On a pull request, `ctxray diff` shows what the change adds to the agent's context:
 
@@ -21,7 +26,7 @@ On a pull request, `ctxray diff` shows what the change adds to the agent's conte
 - uses: actions/checkout@v7
   with:
     fetch-depth: 0
-- uses: MairwunNx/ctxray-action@v0.1.0
+- uses: MairwunNx/ctxray-action@v0.99.0
   with:
     args: diff --base origin/${{ github.base_ref }}
 ```
