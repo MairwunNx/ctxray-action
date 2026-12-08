@@ -4,7 +4,7 @@
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: MairwunNx/ctxray-action@v0.99.0
+- uses: MairwunNx/ctxray-action@v0.99.1
 ```
 
 | Input | Default | What it does |
@@ -26,7 +26,7 @@ On a pull request, `ctxray diff` shows what the change adds to the agent's conte
 - uses: actions/checkout@v7
   with:
     fetch-depth: 0
-- uses: MairwunNx/ctxray-action@v0.99.0
+- uses: MairwunNx/ctxray-action@v0.99.1
   with:
     args: diff --base origin/${{ github.base_ref }}
 ```
