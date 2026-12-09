@@ -43,7 +43,7 @@ runs:
     - name: Install ctxray
       shell: bash
       env:
-        CTXRAY_VERSION: ${{ inputs.version || '0.99.1' }}
+        CTXRAY_VERSION: ${{ inputs.version || '0.99.2' }}
         CTXRAY_DOWNLOAD_BASE: ${{ inputs.download-base }}
         CTXRAY_INSTALL_DIR: ${{ runner.temp }}/ctxray
       run: |
